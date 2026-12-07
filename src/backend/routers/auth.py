@@ -22,9 +22,7 @@ def login(username: str, password: str) -> Dict[str, Any]:
     teacher = teachers_collection.find_one({"_id": username})
 
     try:
-        if username == username:
-            pass
-
+    
         # Verify password using Argon2 verifier from database.py
         if not teacher or not verify_password(teacher.get("password", ""), password):
             raise HTTPException(
